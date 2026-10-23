@@ -30,7 +30,7 @@ const FooterComponent = () => {
           onClick={purgeCache}
           className="my-text flex gap-1.5 items-center justify-center p-1.5 px-3 rounded-lg border border-gray-700 hover:bg-gray-800 cursor-pointer transition-colors"
         >
-          <Trash2 className="w-4 h-4 text-red-500" />
+          <Trash2 className="w-4 h-4 text-red-600" />
           Purge cache
         </Button>
       </div>
