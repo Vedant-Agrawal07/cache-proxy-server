@@ -26,6 +26,7 @@ export const setRedisCache = async (hashFileName, buffer, headersString) => {
       resBody: buffer.toString("base64"),
       headers: headersString,
       createdAt: Date.now(),
+      
     });
 
     await client.expire(hashFileName, 86400);

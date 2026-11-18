@@ -31,6 +31,24 @@ const ignoredPaths = [
 
 const app = express();
 app.use(cors());
+const rate_limit_map = new Map();
+
+const rate_limit = (clientId) => {
+  const now = Date.now();
+
+  let timestamps = rate_limit_map.get(clientId) || [];
+
+  timestamps = timestamps.filter((time) => now - time < 10000);
+  if (timestamps.length >= 100) {
+    rate_limit_map.set(clientId, timestamps);
+    return false;
+  }
+
+  timestamps.push(now);
+  rate_limit_map.set(clientId, timestamps);
+  return true;
+}
+
 const startServer = async (options) => {
   if (!options.port) {
     console.error("no port");
@@ -46,7 +64,13 @@ const startServer = async (options) => {
   app.use("/api/admin", adminRoute);
 
   app.use(async (req, res) => {
+
     try {
+      const clientId = req.ip;
+      if (!rate_limit(clientId)) {
+        res.status(429).json({ message: "Too many requests" });
+        return;
+      }
       const startTime = Date.now();
       let requestData = {};
       if (ignoredPaths.includes(req.path)) {
