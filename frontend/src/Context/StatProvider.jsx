@@ -1,6 +1,7 @@
 import axios from "axios";
 import { createContext, useContext, useEffect, useState } from "react";
 import { healthChk } from "../util/healthCheck.js";
+import { toast } from "sonner";
 const statContext = createContext();
 const StatProvider = ({ children }) => {
   const [hitRate, setHitRate] = useState(0);
@@ -10,6 +11,26 @@ const StatProvider = ({ children }) => {
   const [recentRequests, setRecentRequests] = useState([]);
   const [isActive, setIsActive] = useState(false);
   const [hitRateHistory, setHitRateHistory] = useState([]);
+  const purgeCache = async () => {
+    try {
+
+      const { data } = await axios.delete(
+        "http://localhost:3000/api/admin/delete",
+      );
+      console.log(data);
+      toast.success("Cache Purge Success");
+    } catch (error) {
+      console.error(error);
+      toast.error("Cache Purge Error");
+    }
+
+    setHitRate(0);
+    setTotalRequests(0);
+    setCacheEntries(0);
+    setCacheSize(0);
+    setRecentRequests([]);
+    setHitRateHistory([]);
+  };
   useEffect(() => {
     const healthStatus = async () => {
       try {
@@ -77,6 +98,7 @@ const StatProvider = ({ children }) => {
           setIsActive,
           hitRateHistory,
           setHitRateHistory,
+          purgeCache,
         }}
       >
         {children}

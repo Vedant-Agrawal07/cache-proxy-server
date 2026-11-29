@@ -3,24 +3,24 @@ import React from "react";
 import { statState } from "../Context/StatProvider";
 import axios from "axios";
 import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
+
 
 const FooterComponent = () => {
-  const { recentRequests } = statState();
+  const { recentRequests, purgeCache } = statState();
 
-  const purgeCache = async () => {
-    try {
+  // const purgeCache = async () => {
+  //   try {
       
-      const { data } = await axios.delete(
-        "http://localhost:3000/api/admin/delete",
-      );
-      console.log(data);
-      toast.success("Cache Purge Success");
-    } catch (error) {
-      console.error(error);
-      toast.error("Cache Purge Error");
-    }
-  };
+  //     const { data } = await axios.delete(
+  //       "http://localhost:3000/api/admin/delete",
+  //     );
+  //     console.log(data);
+  //     toast.success("Cache Purge Success");
+  //   } catch (error) {
+  //     console.error(error);
+  //     toast.error("Cache Purge Error");
+  //   }
+  // };
   return (
     <div className="mt-7.5">
       <div className="bg-[#11151C] p-4 rounded-t-xl border border-gray-700 flex items-center h-14 justify-between">
